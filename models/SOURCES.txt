@@ -15,3 +15,8 @@ sneaker is "Materials Variants Shoe" from the Khronos glTF sample models
 Creative Commons Attribution 4.0 International: the credit must stay on the page (it is in the start card of
 index.html). Downloaded 2026-12-05; the original is in sneaker/source/ and tools/unpack_glb.py split it. Its three
 colourways are the three diffuse textures; a furniture entry picks one with `skin`.
+
+rock_moss_set_01, rock_07, rock_09 and fern_02 are Poly Haven models as well (CC0), fetched with
+tools/get_polyhaven.py on 2026-12-05, for the boulders and planting on the lot. rock_moss_set_01 and fern_02
+each hold several pieces side by side; a furniture entry picks one with `part`. (shrub_03 was tried for the
+beds and dropped: it is a weedy stalk, not a garden shrub.)
