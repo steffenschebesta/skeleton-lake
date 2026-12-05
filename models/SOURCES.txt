@@ -1,0 +1,9 @@
+Furniture models from Poly Haven (https://polyhaven.com), licence CC0 — free to use, no attribution required.
+Each folder holds one model as glTF with 1k textures; the folder name is the Poly Haven asset id.
+Downloaded 2026-12-05. Colours of some pieces are re-toned at load time in src/models.js.
+
+To add another model: put its glTF in models/<id>/model.gltf and give a furniture entry in src/plan.js `model: '<id>'`.
+
+white_suv is the exception: "White SUV" from Mint (https://mint.gg/free-3d-models/white-suv), licence CC0 1.0,
+a generic design, downloaded 2026-12-05. The original file is in white_suv/source/; tools/unpack_glb.py split it
+into the glTF, buffer and textures beside it.
