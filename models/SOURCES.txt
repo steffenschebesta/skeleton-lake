@@ -7,3 +7,11 @@ To add another model: put its glTF in models/<id>/model.gltf and give a furnitur
 white_suv is the exception: "White SUV" from Mint (https://mint.gg/free-3d-models/white-suv), licence CC0 1.0,
 a generic design, downloaded 2026-12-05. The original file is in white_suv/source/; tools/unpack_glb.py split it
 into the glTF, buffer and textures beside it.
+
+life_jacket and fishermans_hat are Poly Haven models too (CC0), fetched with tools/get_polyhaven.py on 2026-12-05.
+
+sneaker is "Materials Variants Shoe" from the Khronos glTF sample models
+(https://github.com/KhronosGroup/glTF-Sample-Assets, Models/MaterialsVariantsShoe), (c) 2021 Shopify, licence
+Creative Commons Attribution 4.0 International: the credit must stay on the page (it is in the start card of
+index.html). Downloaded 2026-12-05; the original is in sneaker/source/ and tools/unpack_glb.py split it. Its three
+colourways are the three diffuse textures; a furniture entry picks one with `skin`.
