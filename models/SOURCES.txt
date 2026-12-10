@@ -20,3 +20,8 @@ rock_moss_set_01, rock_07, rock_09 and fern_02 are Poly Haven models as well (CC
 tools/get_polyhaven.py on 2026-12-05, for the boulders and planting on the lot. rock_moss_set_01 and fern_02
 each hold several pieces side by side; a furniture entry picks one with `part`. (shrub_03 was tried for the
 beds and dropped: it is a weedy stalk, not a garden shrub.)
+
+mid_century_lounge_chair, coffee_table_round_01, Rockingchair_01 and drawer_cabinet are Poly Haven models
+(CC0), fetched with tools/get_polyhaven.py on 2026-12-10, for the furniture choices in the options
+(FURNISHINGS in src/plan.js). Each has one texture holding all its materials, so src/models.js re-tones it part
+by part: the wood to the house's oak, the lounge chair's leather to oatmeal; metal and marble as they come.
