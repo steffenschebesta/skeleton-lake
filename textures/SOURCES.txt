@@ -18,3 +18,4 @@ leaf, leaf-a         leaves of island_tree_02
 cover, cover-a       fern_02 frond, grass_medium_02 blades, shrub_03 leaves
 forest-floor, -n     forest_leaves_02
 granite, granite-n   mossy_rock
+mulch                forest_ground_04
