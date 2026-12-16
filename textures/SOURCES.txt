@@ -1,0 +1,13 @@
+Scanned surfaces, all from Poly Haven (polyhaven.com), licence CC0 (public domain).
+Fetched 2026-12-16 as 1k maps and prepared by tools/make_textures.py, which
+re-tones the wood to the house's oak and the rest to the tones of the drawn
+textures they replace.
+
+  oak-floor*    oak_wood_planks      the main level's wide oak boards
+  oak-veneer*   oak_veneer_01        oak joinery, doors and trim
+  deck*         weathered_planks     the cedar decks (silvered, and oiled)
+  lawn*         forrest_ground_01    the lawn
+  bark*         pine_bark            tree trunks
+  linen-n       rough_linen          the weave of upholstery, bedding and curtains
+
+-n is the relief (normal map, OpenGL), -r the roughness.
