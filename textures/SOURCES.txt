@@ -11,3 +11,9 @@ textures they replace.
   linen-n       rough_linen          the weave of upholstery, bedding and curtains
 
 -n is the relief (normal map, OpenGL), -r the roughness.
+
+Trees and forest floor (Poly Haven, CC0), prepared by tools/make_foliage.py and tools/make_textures.py:
+conifer, conifer-a   sprigs of fir_tree_01 (twig sheet)
+leaf, leaf-a         leaves of island_tree_02
+cover, cover-a       fern_02 frond, grass_medium_02 blades, shrub_03 leaves
+forest-floor, -n     forest_leaves_02
