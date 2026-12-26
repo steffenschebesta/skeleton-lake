@@ -37,6 +37,14 @@
   #say { min-height: 1.45em; margin: 12px 0 0; font-size: 13px; }
   #say.bad { color: #ffb39c; }
   .note { margin: 14px 0 0; font-size: 12px; }
+  @media (max-height: 480px) {
+    body { height: auto; min-height: 100%; padding: 8px; }
+    form { padding: 14px 20px; }
+    h1 { font-size: 22px; margin: 0 0 4px; }
+    p, label { margin-bottom: 5px; }
+    button, #say, .note { margin-top: 6px; }
+    #say:empty { display: none; }
+  }
   /* while a remembered key is being tried, only the status line shows */
   body.checking form > :not(.kind, h1, #say) { display: none; }
 </style>
@@ -85,9 +93,14 @@ async function keyFrom(password) {
 async function unseal(raw) {
   const data = new Uint8Array(await sealed);
   const key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
-  const packed = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: data.subarray(0, 12) }, key, data.subarray(12));
+  const open = (file) => crypto.subtle.decrypt({ name: 'AES-GCM', iv: file.subarray(0, 12) }, key, file.subarray(12));
+  const packed = await open(data);
   const unpacked = new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'));
-  return JSON.parse(await new Response(unpacked).text());
+  const site = JSON.parse(await new Response(unpacked).text());
+  // The headset tour opens each picture on demand, even in private
+  // browsing where the session key can't be saved in local storage.
+  site.open = open;
+  return site;
 }
 // put the real page in place of this one and run its code from memory
 async function enter(site) {
@@ -103,7 +116,16 @@ async function enter(site) {
     const code = site.modules[name].replace(/(from\s+)'\.\/([^']+)'/g, (m, lead, other) => `${lead}'${at[other]}'`);
     at[name] = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
   }
-  await import(at[site.entry]);
+  try {
+    const entry = await import(at[site.entry]);
+    if (site.photos) await entry.start(site.photos, site.open);
+  } catch (error) {
+    const message = document.createElement('p');
+    message.textContent = 'The viewer couldn’t load. Check your connection and reload the page.';
+    message.style.cssText = 'padding: 20px; font: 16px system-ui; color: white; background: #192525';
+    document.body.replaceChildren(message);
+    console.error(error);
+  }
 }
 
 function ask(message = '', bad = false) {
