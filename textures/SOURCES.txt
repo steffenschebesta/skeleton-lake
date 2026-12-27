@@ -19,3 +19,8 @@ cover, cover-a       fern_02 frond, grass_medium_02 blades, shrub_03 leaves
 forest-floor, -n     forest_leaves_02
 granite, granite-n   mossy_rock
 mulch                forest_ground_04
+
+Kitchens, tiles and floors one can choose, drawn by this project's own tools:
+kitchen-*            marble, limestone and calm stone of the modern kitchens: tools/draw_stone.py
+tiles/*              tools/make_tiles.py, from the project's own drawings in blender/assets/tiles
+tiles/herringbone*   the same tool, cut from oak_wood_planks (Poly Haven, CC0)
