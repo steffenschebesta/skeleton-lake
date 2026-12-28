@@ -111,6 +111,7 @@ async function enter(site) {
   $('gate-style').remove();
   document.body.className = '';
   document.body.innerHTML = site.body;
+  if (site.files) globalThis.cottageFiles = { urls: site.files, open: site.open }; // (src/skin.js)
   const at = {};
   for (const name of site.order) {
     const code = site.modules[name].replace(/(from\s+)'\.\/([^']+)'/g, (m, lead, other) => `${lead}'${at[other]}'`);
